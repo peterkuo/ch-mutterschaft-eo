@@ -1,0 +1,13 @@
+{
+  "name": "Mutterschafts- & Vaterschaftsentschädigung (EO · CH)",
+  "short_name": "CH MSE/EAE",
+  "description": "Schweizer Mutterschaftsentschädigung (MSE · 14 Wo. / 98 Tage + Spitalverlängerung) & Entschädigung des andern Elternteils (EAE · 2 Wo. / 14 Taggelder) 2025–2026 — offline.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f1",
+  "theme_color": "#f6f5f1",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,1806 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "ch-mutterschaft-eo",
+  "cases": [
+    {
+      "id": "ch-01-mse-mid-6000-12x",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16d/16e/16f/19a & EOV Art. 5 (CHF 6,000/mo 12x -> CHF 200/d -> CHF 160/d x 98d)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "6000.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "eligible": true,
+        "dailyEoRappen": "16000",
+        "paidDays": "98",
+        "eoGrossRappen": "1568000",
+        "eoAhvIvEoRappen": "83104",
+        "eoAlvRappen": "17248",
+        "eoDeductionsRappen": "100352",
+        "eoNetRappen": "1467648",
+        "combinedNetRappen": "1467648"
+      }
+    },
+    {
+      "id": "ch-02-mse-high-10000-12x-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16f Abs. 1 (CHF 10,000/mo > CHF 8,250 cap -> CHF 220/d x 98d)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "10000.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "eligible": true,
+        "dailyEoRappen": "22000",
+        "paidDays": "98",
+        "eoGrossRappen": "2156000",
+        "eoAhvIvEoRappen": "114268",
+        "eoAlvRappen": "23716",
+        "eoDeductionsRappen": "137984",
+        "eoNetRappen": "2018016",
+        "combinedNetRappen": "2018016"
+      }
+    },
+    {
+      "id": "ch-03-mse-exact-cap-8250-12x",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2025-03-10",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16f (CHF 8,250/mo / 30 = CHF 275/d exact -> CHF 220/d)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "8250.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "eligible": true,
+        "dailyIncomeCeilChf": "275",
+        "dailyEoRappen": "22000",
+        "eoGrossRappen": "2156000",
+        "combinedNetRappen": "2018016"
+      }
+    },
+    {
+      "id": "ch-04-mse-boundary-8220-00",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 11 BSV EO Table boundary: CHF 8,220.00/30 = CHF 274.00 exact -> CHF 219.20/d"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "8220.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "dailyIncomeCeilChf": "274",
+        "dailyEoRappen": "21920",
+        "eoGrossRappen": "2148160",
+        "eoAhvIvEoRappen": "113852",
+        "eoAlvRappen": "23630",
+        "eoNetRappen": "2010678",
+        "combinedNetRappen": "2010678"
+      }
+    },
+    {
+      "id": "ch-05-mse-boundary-8220-01-ceil",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 11 BSV EO Table ceil: CHF 8,220.01/30 = 274.0003 -> ceil 275 -> CHF 220.00/d"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "8220.01",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "dailyIncomeCeilChf": "275",
+        "dailyEoRappen": "22000",
+        "eoGrossRappen": "2156000",
+        "combinedNetRappen": "2018016"
+      }
+    },
+    {
+      "id": "ch-06-mse-13th-month-6000",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOV Art. 5 + EOG Art. 11 (CHF 6,000 x 13 / 360 = 216.67 -> ceil 217 -> CHF 173.60/d x 98d)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_13",
+        "grossSalaryChf": "6000.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "dailyIncomeCeilChf": "217",
+        "dailyEoRappen": "17360",
+        "eoGrossRappen": "1701280",
+        "eoAhvIvEoRappen": "90168",
+        "eoAlvRappen": "18714",
+        "eoDeductionsRappen": "108882",
+        "eoNetRappen": "1592398",
+        "combinedNetRappen": "1592398"
+      }
+    },
+    {
+      "id": "ch-07-mse-annual-99000-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOV Art. 5 (annual CHF 99,000 / 360 = CHF 275/d -> CHF 220/d x 98d)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "annual",
+        "grossSalaryChf": "99000.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "dailyEoRappen": "22000",
+        "eoGrossRappen": "2156000",
+        "combinedNetRappen": "2018016"
+      }
+    },
+    {
+      "id": "ch-08-mse-daily-150-direct",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "Direct daily income CHF 150/d -> CHF 120/d x 98d"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "daily",
+        "grossSalaryChf": "150.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "dailyEoRappen": "12000",
+        "eoGrossRappen": "1176000",
+        "eoAhvIvEoRappen": "62328",
+        "eoAlvRappen": "12936",
+        "eoNetRappen": "1100736",
+        "combinedNetRappen": "1100736"
+      }
+    },
+    {
+      "id": "ch-09-mse-hospital-13d-no-ext",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16c Abs. 3 (13 hospital days < 14d threshold -> 0 extension)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "8250.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "13",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "hospitalExtensionDays": "0",
+        "paidDays": "98",
+        "eoGrossRappen": "2156000",
+        "combinedNetRappen": "2018016"
+      }
+    },
+    {
+      "id": "ch-10-mse-hospital-14d-exact",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16c Abs. 3 (exact 14d threshold -> +14d = 112d x CHF 220)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "8250.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "14",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "hospitalExtensionDays": "14",
+        "fullStatutoryDays": "112",
+        "paidDays": "112",
+        "eoGrossRappen": "2464000",
+        "eoDeductionsRappen": "157696",
+        "eoNetRappen": "2306304",
+        "combinedNetRappen": "2306304"
+      }
+    },
+    {
+      "id": "ch-11-mse-hospital-28d",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16c Abs. 3 (28d hospital -> +28d = 126d x CHF 220)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "8250.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "28",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "hospitalExtensionDays": "28",
+        "paidDays": "126",
+        "eoGrossRappen": "2772000",
+        "eoDeductionsRappen": "177408",
+        "eoNetRappen": "2594592",
+        "combinedNetRappen": "2594592"
+      }
+    },
+    {
+      "id": "ch-12-mse-hospital-70d-cap-56",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16c Abs. 3 (70d hospital capped at +56d = 154d max)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "8250.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "70",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "hospitalExtensionDays": "56",
+        "paidDays": "154",
+        "eoGrossRappen": "3388000",
+        "eoDeductionsRappen": "216832",
+        "eoNetRappen": "3171168",
+        "combinedNetRappen": "3171168"
+      }
+    },
+    {
+      "id": "ch-13-mse-hospital-28d-no-resume",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16c Abs. 3 (no work-resumption intent -> 0 hospital extension)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "8250.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "28",
+        "resumesWorkAfterLeave": "0",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "hospitalExtensionDays": "0",
+        "paidDays": "98",
+        "eoGrossRappen": "2156000",
+        "combinedNetRappen": "2018016"
+      }
+    },
+    {
+      "id": "ch-14-mse-early-return-during-hospital-110-of-126",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16d Abs. 2-3 (28d hospital -> 126d full, returns at day 110 -> 110 x CHF 220)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "8250.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "28",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "1",
+        "actualDaysBeforeReturn": "110",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "hospitalExtensionDays": "28",
+        "fullStatutoryDays": "126",
+        "paidDays": "110",
+        "eoGrossRappen": "2420000",
+        "eoAhvIvEoRappen": "128260",
+        "eoAlvRappen": "26620",
+        "eoNetRappen": "2265120",
+        "combinedNetRappen": "2265120"
+      }
+    },
+    {
+      "id": "ch-15-mse-early-return-base-70",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16d Abs. 3 (early return at day 70 of 98 @ CHF 160/d)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "6000.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "1",
+        "actualDaysBeforeReturn": "70",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "70",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "fullStatutoryDays": "98",
+        "paidDays": "70",
+        "eoGrossRappen": "1120000",
+        "eoDeductionsRappen": "71680",
+        "eoNetRappen": "1048320",
+        "combinedNetRappen": "1048320"
+      }
+    },
+    {
+      "id": "ch-16-eae-10-workdays-14-paid",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16k Abs. 2-4 (10 workdays -> 14 paid days @ CHF 200/d)"
+      ],
+      "input": {
+        "leaveType": "eae",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "7500.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "14",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "eligible": true,
+        "dailyEoRappen": "20000",
+        "weekendBonusDays": "4",
+        "paidDays": "14",
+        "eoGrossRappen": "280000",
+        "eoDeductionsRappen": "17920",
+        "eoNetRappen": "262080",
+        "combinedNetRappen": "262080"
+      }
+    },
+    {
+      "id": "ch-17-eae-5-workdays-7-paid",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16k Abs. 4 (5 workdays -> 7 paid days @ CHF 200/d)"
+      ],
+      "input": {
+        "leaveType": "eae",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "7500.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "5",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "7",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "weekendBonusDays": "2",
+        "paidDays": "7",
+        "eoGrossRappen": "140000",
+        "eoDeductionsRappen": "8960",
+        "eoNetRappen": "131040",
+        "combinedNetRappen": "131040"
+      }
+    },
+    {
+      "id": "ch-18-eae-7-workdays-9-paid",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16k Abs. 4 (7 workdays -> 7 + 2 = 9 paid days)"
+      ],
+      "input": {
+        "leaveType": "eae",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "7500.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "7",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "9",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "weekendBonusDays": "2",
+        "paidDays": "9",
+        "eoGrossRappen": "180000",
+        "eoDeductionsRappen": "11520",
+        "eoNetRappen": "168480",
+        "combinedNetRappen": "168480"
+      }
+    },
+    {
+      "id": "ch-19-eae-4-workdays-4-paid-no-bonus",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16k Abs. 4 (4 workdays < 5 -> 0 weekend bonus -> 4 paid days)"
+      ],
+      "input": {
+        "leaveType": "eae",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "7500.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "4",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "4",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "weekendBonusDays": "0",
+        "paidDays": "4",
+        "eoGrossRappen": "80000",
+        "eoNetRappen": "74880",
+        "combinedNetRappen": "74880"
+      }
+    },
+    {
+      "id": "ch-20-eae-0-workdays",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16k (0 workdays taken -> CHF 0.00)"
+      ],
+      "input": {
+        "leaveType": "eae",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "7500.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "0",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "0",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "paidDays": "0",
+        "eoGrossRappen": "0",
+        "combinedNetRappen": "0"
+      }
+    },
+    {
+      "id": "ch-21-eae-past-6-months-ineligible",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16j (EAE past 6-month framework period -> CHF 0.00)"
+      ],
+      "input": {
+        "leaveType": "eae",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "7500.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "0",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "14",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "eligible": false,
+        "paidDays": "0",
+        "eoGrossRappen": "0",
+        "combinedNetRappen": "0"
+      }
+    },
+    {
+      "id": "ch-22-eae-high-earner-cap-220",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16l (EAE capped at CHF 220/d x 14d = CHF 3,080)"
+      ],
+      "input": {
+        "leaveType": "eae",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "12000.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "14",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "dailyEoRappen": "22000",
+        "paidDays": "14",
+        "eoGrossRappen": "308000",
+        "eoDeductionsRappen": "19712",
+        "eoNetRappen": "288288",
+        "combinedNetRappen": "288288"
+      }
+    },
+    {
+      "id": "ch-23-self-employed-mse-no-alv",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 19a + Merkblatt 6.02 (self-employed MSE: 5.3% AHV/IV/EO, 0% ALV)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "self_employed",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "6000.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "eoGrossRappen": "1568000",
+        "eoAhvIvEoRappen": "83104",
+        "eoAlvRappen": "0",
+        "eoNetRappen": "1484896",
+        "combinedNetRappen": "1484896"
+      }
+    },
+    {
+      "id": "ch-24-self-employed-eae-no-alv",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 19a + Merkblatt 6.04 (self-employed EAE: 5.3% AHV/IV/EO, 0% ALV)"
+      ],
+      "input": {
+        "leaveType": "eae",
+        "employmentType": "self_employed",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "7500.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "14",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "eoGrossRappen": "280000",
+        "eoAhvIvEoRappen": "14840",
+        "eoAlvRappen": "0",
+        "eoNetRappen": "265160",
+        "combinedNetRappen": "265160"
+      }
+    },
+    {
+      "id": "ch-25-ineligible-ahv-8-months",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16b Abs. 1 (8 months AHV < 9m minimum -> ineligible)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "6000.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "8",
+        "workMonthsBeforeBirth": "8",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "eligible": false,
+        "paidDays": "0",
+        "eoGrossRappen": "0",
+        "combinedNetRappen": "0"
+      }
+    },
+    {
+      "id": "ch-26-premature-birth-7-ahv-months-eligible",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOV Art. 27 (premature birth shortened AHV schedule + 5m work -> eligible)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "6000.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "7",
+        "workMonthsBeforeBirth": "5",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "7"
+      },
+      "expected": {
+        "eligible": true,
+        "paidDays": "98",
+        "eoGrossRappen": "1568000",
+        "combinedNetRappen": "1467648"
+      }
+    },
+    {
+      "id": "ch-27-ineligible-work-4-months",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16b Abs. 1 (4 work months < 5m minimum -> ineligible)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "6000.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "4",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "eligible": false,
+        "paidDays": "0",
+        "eoGrossRappen": "0",
+        "combinedNetRappen": "0"
+      }
+    },
+    {
+      "id": "ch-28-prior-allowance-guarantee-retracted",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "EOG Art. 16g/16m & BSV KS MSEAE (prior IV/UVG/KVG/ALV/MV guarantee -> OUT_OF_SCOPE_PRIOR_ALLOWANCE)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "10000.00",
+        "priorDailyAllowanceGuarantee": "1",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "priorAllowanceRetracted": true,
+        "eligible": false
+      }
+    },
+    {
+      "id": "ch-29-employer-topup-100-above-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "Employer voluntary 100% top-up on CHF 10,000/mo (98d: full CHF 32,666.67, EO CHF 21,560, top-up CHF 11,106.67)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "10000.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "1",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "eoGrossRappen": "2156000",
+        "employerTopUpGrossRappen": "1110667",
+        "combinedGrossRappen": "3266667",
+        "combinedAhvIvEoRappen": "173133",
+        "combinedAlvRappen": "35933",
+        "combinedDeductionsRappen": "209066",
+        "combinedNetRappen": "3057601"
+      }
+    },
+    {
+      "id": "ch-30-employer-topup-above-alv-cap-180k",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11",
+        "AHV-IV-6.02-6.04-2.01",
+        "BSV-EO-Tabellen"
+      ],
+      "derivation": [
+        "Employer 100% top-up on CHF 15,000/mo (CHF 180k/yr > CHF 148,200 ALV cap -> pro-rated ALV cap estimator)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "15000.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "9",
+        "workMonthsBeforeBirth": "9",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "1",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "9"
+      },
+      "expected": {
+        "eoGrossRappen": "2156000",
+        "employerTopUpGrossRappen": "2744000",
+        "combinedGrossRappen": "4900000",
+        "combinedAhvIvEoRappen": "259700",
+        "combinedAlvRappen": "44378",
+        "combinedDeductionsRappen": "304078",
+        "combinedNetRappen": "4595922"
+      }
+    },
+    {
+      "id": "ch-31-premature-6m-threshold-5m-ineligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11-Art27",
+        "AHV-IV-6.02"
+      ],
+      "derivation": [
+        "EOV Art. 27 premature birth before 7th month requires >= 6 months AHV; 5 months -> INELIGIBLE (CHF 0)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "6000.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "5",
+        "workMonthsBeforeBirth": "5",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "6"
+      },
+      "expected": {
+        "eligible": false,
+        "paidDays": "0",
+        "eoGrossRappen": "0",
+        "combinedNetRappen": "0"
+      }
+    },
+    {
+      "id": "ch-32-premature-6m-threshold-6m-eligible",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-eo-2025-26",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "EOG-SR-834.1",
+        "EOV-SR-834.11-Art27",
+        "AHV-IV-6.02"
+      ],
+      "derivation": [
+        "EOV Art. 27 premature birth before 7th month: exact 6 months AHV + 5 months work -> ELIGIBLE (98d x CHF 160 = CHF 15,680 gross, CHF 14,676.48 net)"
+      ],
+      "input": {
+        "leaveType": "mse",
+        "employmentType": "employee",
+        "salaryBasis": "monthly_12",
+        "grossSalaryChf": "6000.00",
+        "priorDailyAllowanceGuarantee": "0",
+        "ahvMonthsBeforeBirth": "6",
+        "workMonthsBeforeBirth": "5",
+        "activeAtBirth": "1",
+        "withinSixMonthsOfBirth": "1",
+        "hospitalDays": "0",
+        "resumesWorkAfterLeave": "1",
+        "earlyReturnEnabled": "0",
+        "actualDaysBeforeReturn": "98",
+        "eaeWorkdaysTaken": "10",
+        "employerTopUpEnabled": "0",
+        "employerTopUpPct": "100",
+        "employerTopUpDays": "98",
+        "ahvMinMonthsThreshold": "6"
+      },
+      "expected": {
+        "eligible": true,
+        "paidDays": "98",
+        "eoGrossRappen": "1568000",
+        "combinedNetRappen": "1467648"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": "'",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "50000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "6'000.00",
+        null
+      ],
+      "extra": [
+        [
+          "6000.00",
+          600000
+        ],
+        [
+          "8220.01",
+          822001
+        ],
+        [
+          "8250.00",
+          825000
+        ],
+        [
+          "500000.00",
+          50000000
+        ],
+        [
+          "500000.01",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ]
+      ],
+      "basis": "CH-EO-AMOUNT: Strict CHF Rappen parser (2 decimals, ungrouped, unsigned, 0..500,000.00)"
+    },
+    "fields": {
+      "grossSalaryField": {
+        "field": "grossSalaryChf",
+        "outputId": "combinedNetRappen",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "6000.00",
+          1467648
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-10.00",
+            null
+          ],
+          [
+            "6000.123",
+            null
+          ],
+          [
+            "6'000.00",
+            null
+          ],
+          [
+            "500000.01",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "EOV Art. 5: Gross salary accepts 0.00..500,000.00 CHF"
+      },
+      "hospitalDaysField": {
+        "field": "hospitalDays",
+        "outputId": "eoGrossRappen",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0",
+          1568000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "181",
+            null
+          ],
+          [
+            "14.5",
+            null
+          ],
+          [
+            "xyz",
+            null
+          ]
+        ],
+        "basis": "EOG Art. 16c Abs. 3: Newborn hospital stay accepts integer 0..180 days"
+      },
+      "eaeWorkdaysField": {
+        "field": "eaeWorkdaysTaken",
+        "outputId": "paidDays",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "10",
+          98
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "11",
+            null
+          ],
+          [
+            "5.5",
+            null
+          ]
+        ],
+        "basis": "EOG Art. 16k Abs. 2-4: EAE workdays taken accepts integer 0..10"
+      },
+      "ahvMonthsField": {
+        "field": "ahvMonthsBeforeBirth",
+        "outputId": "eoGrossRappen",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "9",
+          1568000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "61",
+            null
+          ],
+          [
+            "9.5",
+            null
+          ]
+        ],
+        "basis": "EOG Art. 16b: AHV insurance months before birth accepts integer 0..60"
+      },
+      "workMonthsField": {
+        "field": "workMonthsBeforeBirth",
+        "outputId": "eoGrossRappen",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "9",
+          1568000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "61",
+            null
+          ],
+          [
+            "5.5",
+            null
+          ]
+        ],
+        "basis": "EOG Art. 16b: Employment months before birth accepts integer 0..60"
+      },
+      "topUpPctField": {
+        "field": "employerTopUpPct",
+        "outputId": "combinedNetRappen",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "100",
+          1467648
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "79",
+            null
+          ],
+          [
+            "101",
+            null
+          ],
+          [
+            "90.5",
+            null
+          ]
+        ],
+        "basis": "Employer top-up target percentage accepts integer 80..100"
+      },
+      "leaveTypeEnumField": {
+        "field": "leaveType",
+        "outputId": "paidDays",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "mse",
+          98
+        ],
+        "cases": [
+          [
+            "bue",
+            null
+          ],
+          [
+            "adope",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "EOG Art. 16b/16i: Leave type enum accepts mse or eae"
+      },
+      "employmentTypeEnumField": {
+        "field": "employmentType",
+        "outputId": "eoAlvRappen",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "employee",
+          17248
+        ],
+        "cases": [
+          [
+            "unemployed",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "EOG Art. 19a: Employment type enum accepts employee or self_employed"
+      },
+      "salaryBasisEnumField": {
+        "field": "salaryBasis",
+        "outputId": "dailyEoRappen",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "monthly_12",
+          16000
+        ],
+        "cases": [
+          [
+            "weekly",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "EOV Art. 5: Salary basis enum accepts monthly_12, monthly_13, annual, or daily"
+      }
+    },
+    "boundaries": {
+      "bsvCapCeilBoundary": {
+        "field": "grossSalaryChf",
+        "outputId": "dailyEoRappen",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "8220.00",
+          21920
+        ],
+        "at": [
+          "8220.01",
+          22000
+        ],
+        "after": [
+          "8250.00",
+          22000
+        ],
+        "basis": "EOG Art. 11 and Art. 16f: CHF 8,220.00/30 = 274 exact -> CHF 219.20/d; CHF 8,220.01/30 -> ceil 275 -> CHF 220.00/d cap"
+      },
+      "hospital14dCliff": {
+        "field": "hospitalDays",
+        "outputId": "paidDays",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "13",
+          98
+        ],
+        "at": [
+          "14",
+          112
+        ],
+        "after": [
+          "15",
+          113
+        ],
+        "basis": "EOG Art. 16c Abs. 3: Newborn hospital extension triggers at >= 14 continuous days"
+      },
+      "hospital56dCap": {
+        "field": "hospitalDays",
+        "outputId": "paidDays",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "55",
+          153
+        ],
+        "at": [
+          "56",
+          154
+        ],
+        "after": [
+          "70",
+          154
+        ],
+        "basis": "EOG Art. 16c Abs. 3: Newborn hospital extension caps at +56 days (154 total)"
+      },
+      "ahv9MonthsCliff": {
+        "field": "ahvMonthsBeforeBirth",
+        "outputId": "paidDays",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "8",
+          0
+        ],
+        "at": [
+          "9",
+          98
+        ],
+        "after": [
+          "10",
+          98
+        ],
+        "basis": "EOG Art. 16b Abs. 1: 9-month AHV insurance threshold before birth"
+      },
+      "work5MonthsCliff": {
+        "field": "workMonthsBeforeBirth",
+        "outputId": "paidDays",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "4",
+          0
+        ],
+        "at": [
+          "5",
+          98
+        ],
+        "after": [
+          "6",
+          98
+        ],
+        "basis": "EOG Art. 16b Abs. 1: 5-month gainful employment threshold during 9-month period"
+      },
+      "eae5WorkdaysWeekendBonus": {
+        "field": "eaeWorkdaysTaken",
+        "outputId": "paidDays",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "leaveType": "eae",
+            "eaeWorkdaysTaken": "4"
+          },
+          4
+        ],
+        "at": [
+          {
+            "leaveType": "eae",
+            "eaeWorkdaysTaken": "5"
+          },
+          7
+        ],
+        "after": [
+          {
+            "leaveType": "eae",
+            "eaeWorkdaysTaken": "6"
+          },
+          8
+        ],
+        "basis": "EOG Art. 16k Abs. 4: +2 weekend daily allowances per 5 workdays (4->4, 5->7, 6->8)"
+      }
+    }
+  }
+}

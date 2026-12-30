@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="de-CH" data-region="CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="Schweizer Mutterschaftsentschädigung (MSE · 14 Wochen / 98 Tage + bis 56 Tage Spitalverlängerung) &amp; Entschädigung des andern Elternteils (EAE · 2 Wochen / 14 Taggelder) 2025–2026 — exakt in Rappen, 100 % offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mutterschafts- &amp; Vaterschaftsentschädigung (EO · CH 2025–2026)">
+  <meta property="og:description" content="Exakte EO-Berechnung (80 %, max. CHF 220/Tag, BSV-Tabelle, Spitalverlängerung +56 Tage, EAE 5 AT = 7 Taggelder, AHV/IV/EO 5.3 % &amp; ALV 1.1 %, Arbeitgeber-Aufstockung) — offline.">
+  <title>Mutterschafts- &amp; Vaterschaftsentschädigung (EO · CH)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="CH">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10M7 12h10"/></svg>
+          <strong id="appTitle" data-text="appTitle">Mutterschafts- &amp; Vaterschaftsentschädigung (EO)</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">CH · 2025–2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langBtn" type="button" class="icon-btn" aria-label="Switch language" data-text="langToggleBtn">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Undo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Redo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="Share app link">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help &amp; settings" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">CH EO-Sätze 2025–2026 (Max. CHF 220/Tag, AHV/IV/EO 5.3 %, ALV 1.1 % bis CHF 148'200/Jahr). Bitte Ansätze ab 2027 auf bsv.admin.ch prüfen.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">Gespeicherte Einstellungen sind beschädigt oder nicht lesbar. Ausgaben zurückgezogen.</span>
+      <div class="banner-actions">
+        <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Gespeicherte Daten zurücksetzen</button>
+        <button id="dismissConflictBtn" type="button" class="btn-ghost" hidden data-text="storageDismissBtn">Schliessen</button>
+      </div>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Unerwarteter Fehler. Eingaben zurücksetzen oder Seite neu laden.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Zurücksetzen</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Sections">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Ergebnis</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Eingaben</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Details</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Gesamtauszahlung Netto (vor Steuern &amp; BVG)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">Anspruch MSE (14 Wo.)</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">CHF 14'676.48</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">Brutto CHF 15'680.00 − Abzüge CHF 1'003.52 (98 Tage)</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barEoGrossLabel">EO Brutto (80 %)</span>
+            <div class="bar-track"><span id="barEoFill" class="bar-fill is-winner" style="width:100%"></span></div>
+            <strong id="barEoVal" class="bar-val num accent-text" dir="ltr">CHF 15'680.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barTopUpLabel">AG-Aufstockung</span>
+            <div class="bar-track"><span id="barTopUpFill" class="bar-fill is-info" style="width:0%"></span></div>
+            <strong id="barTopUpVal" class="bar-val num" dir="ltr">CHF 0.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barDedLabel">AHV/IV/EO &amp; ALV</span>
+            <div class="bar-track"><span id="barDedFill" class="bar-fill is-warn" style="width:6.4%"></span></div>
+            <strong id="barDedVal" class="bar-val num" dir="ltr">−CHF 1'003.52</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barNetLabel">Netto Gesamt</span>
+            <div class="bar-track"><span id="barNetFill" class="bar-fill is-net" style="width:93.6%"></span></div>
+            <strong id="barNetVal" class="bar-val num" dir="ltr">CHF 14'676.48</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDailyLabel">EO-Taggeld (max. CHF 220)</span>
+            <strong id="dailyEoOut" class="num accent-text" dir="ltr">CHF 160.00</strong>
+            <small id="dailyEoSub" class="cell-sub num" dir="ltr">80 % von CHF 200/Tag</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDaysLabel">Bezahlte Taggelder</span>
+            <strong id="paidDaysOut" class="num accent-text" dir="ltr">98 Tage</strong>
+            <small id="paidDaysSub" class="cell-sub num" dir="ltr">14 Wochen Grundanspruch</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDedLabel">Sozialabzüge (5.3 % + 1.1 %)</span>
+            <strong id="dedOut" class="num" dir="ltr">CHF 1'003.52</strong>
+            <small id="dedSub" class="cell-sub num" dir="ltr">AHV 831.04 · ALV 172.48</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiTopUpLabel">Arbeitgeber-Aufstockung</span>
+            <strong id="topUpOut" class="num" dir="ltr">CHF 0.00</strong>
+            <small id="topUpSub" class="cell-sub num" dir="ltr">Optional (nicht gesetzlich)</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">Gesetzliche Berechnung &amp; Sozialversicherungen</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Aktive Regel</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowBasisLabel">Massgebendes Tageseinkommen (BSV-Tabelle)</td>
+                <td id="basisRowOut" class="num" dir="ltr">CHF 200/Tag · Cap CHF 275/Tag</td>
+              </tr>
+              <tr>
+                <td data-text="rowExtensionLabel">Spitalverlängerung / Wochenend-Regel</td>
+                <td id="extRowOut" class="num" dir="ltr">+0 Tage (Basis 98 Tage)</td>
+              </tr>
+              <tr>
+                <td data-text="rowSocialLabel">AHV/IV/EO (5.3 %) · ALV (1.1 %)</td>
+                <td id="socialRowOut" class="num" dir="ltr">CHF 831.04 · CHF 172.48</td>
+              </tr>
+              <tr>
+                <td data-text="rowNbuvBvgLabel">NBUV &amp; BVG (2. Säule)</td>
+                <td id="nbuvBvgRowOut" data-text="rowNbuvBvgVal">Kein NBUV-Abzug auf Direkt-EO · BVG unverändert (Art. 8 Abs. 3 BVG)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Zusammenfassung kopieren</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">CSV exportieren</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">A4 drucken</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Teilen</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Szenario anhängen</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="section-head">
+          <strong data-text="inputsTitle">Lohn, Urlaubsart &amp; Arbeitgeber-Aufstockung</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Zurücksetzen</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Quick Scenarios">
+          <button id="presetMseMidBtn" type="button" class="chip-btn is-active" data-text="presetMseMid">MSE CHF 6'000</button>
+          <button id="presetMseTopUpBtn" type="button" class="chip-btn" data-text="presetMseTopUp">CHF 10'000 + 100 % AG</button>
+          <button id="presetHospitalBtn" type="button" class="chip-btn" data-text="presetHospital">Spital +28 Tage</button>
+          <button id="presetEaeBtn" type="button" class="chip-btn" data-text="presetEae">EAE Vaterschaft 10 AT</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field span-2">
+            <span data-text="leaveTypeLabel">Urlaubsart (EOG)</span>
+            <select id="leaveTypeIn">
+              <option value="mse" selected data-text="leaveMse">Mutterschaft (MSE · 14 Wo. / 98 Tage)</option>
+              <option value="eae" data-text="leaveEae">Anderer Elternteil (EAE · 2 Wo. / 14 Tage)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="empTypeLabel">Erwerbsstatus</span>
+            <select id="employmentTypeIn">
+              <option value="employee" selected data-text="empEmployee">Arbeitnehmend (AHV/IV/EO + ALV)</option>
+              <option value="self_employed" data-text="empSelfEmployed">Selbstständigerwerbend (nur AHV/IV/EO)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="salaryBasisLabel">Lohnbasis vor Geburt (EOV Art. 5)</span>
+            <select id="salaryBasisIn">
+              <option value="monthly_12" selected data-text="basisMonthly12">Monatslohn × 12 (÷ 30)</option>
+              <option value="monthly_13" data-text="basisMonthly13">Monatslohn mit 13. (× 13 ÷ 360)</option>
+              <option value="annual" data-text="basisAnnual">Jahreslohn Brutto (÷ 360)</option>
+              <option value="daily" data-text="basisDaily">Tageseinkommen direkt (CHF/Tag)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="grossSalaryLabel">Bruttolohn (CHF)</span>
+            <input id="grossSalaryIn" type="text" inputmode="decimal" autocomplete="off" value="6000.00" dir="ltr">
+          </label>
+
+          <label class="field" id="hospitalDaysField">
+            <span data-text="hospitalDaysLabel">Ununterbrochener Spitalaufenthalt direkt nach Geburt (≥ 14 Tage, Arztzeugnis)</span>
+            <input id="hospitalDaysIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+          </label>
+
+          <label class="field" id="resumesWorkField">
+            <span data-text="resumesWorkLabel">Nachgewiesene Wiederaufnahme Erwerbstätigkeit bei Geburt (Art. 29 EOV arbeitslos ausgenommen)</span>
+            <select id="resumesWorkIn">
+              <option value="1" selected data-text="yesOption">Ja</option>
+              <option value="0" data-text="noOption">Nein</option>
+            </select>
+          </label>
+
+          <label class="field" id="eaeWorkdaysField" hidden>
+            <span data-text="eaeWorkdaysLabel">Bezogene Arbeitstage EAE (0–10 AT)</span>
+            <input id="eaeWorkdaysIn" type="text" inputmode="numeric" autocomplete="off" value="10" dir="ltr">
+          </label>
+
+          <label class="field" id="within6mField" hidden>
+            <span data-text="within6mLabel">EAE-Bezug innerhalb 6 Monaten ab Geburt?</span>
+            <select id="within6mIn">
+              <option value="1" selected data-text="yesOption">Ja</option>
+              <option value="0" data-text="noOption">Nein</option>
+            </select>
+          </label>
+        </div>
+
+        <details id="topUpDetails" class="sub-panel">
+          <summary data-text="topUpSectionTitle">Arbeitgeber-Aufstockung (Optional · Nicht gesetzlich)</summary>
+          <div class="form-grid sub-grid">
+            <label class="field span-2">
+              <span data-text="topUpEnabledLabel">Freiwillige Lohnfortzahlung durch Arbeitgeber</span>
+              <select id="employerTopUpEnabledIn">
+                <option value="0" selected data-text="topUpDisabledOpt">Keine (nur gesetzliche EO)</option>
+                <option value="1" data-text="topUpEnabledOpt">Aktiv (z. B. 100 % Lohnfortzahlung)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="topUpPctLabel">Ziel-Lohnfortzahlung (% des Lohns)</span>
+              <input id="employerTopUpPctIn" type="text" inputmode="numeric" autocomplete="off" value="100" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="topUpDaysLabel">Aufgestockte Kalendertage (0–154)</span>
+              <input id="employerTopUpDaysIn" type="text" inputmode="numeric" autocomplete="off" value="98" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <details id="eligDetails" class="sub-panel">
+          <summary data-text="eligSectionTitle">Voraussetzungen, Besitzstand &amp; Rückkehr</summary>
+          <div class="form-grid sub-grid">
+            <label class="field span-2">
+              <span data-text="priorGuaranteeLabel">Vorheriges Taggeld (IV/UVG/KVG/ALV/MV)?</span>
+              <select id="priorGuaranteeIn">
+                <option value="0" selected data-text="priorGuaranteeNo">Nein (Standard-Erwerbseinkommen)</option>
+                <option value="1" data-text="priorGuaranteeYes">Ja (Besitzstand Art. 16g/16m EOG)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="ahvMonthsLabel">AHV-Versicherungsmonate vor Geburt</span>
+              <input id="ahvMonthsIn" type="text" inputmode="numeric" autocomplete="off" value="9" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="workMonthsLabel">Erwerbsmonate in letzten 9 Monaten</span>
+              <input id="workMonthsIn" type="text" inputmode="numeric" autocomplete="off" value="9" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="ahvMinThresholdLabel">AHV-Mindestdauer (Art. 27 EOV Frühgeburt)</span>
+              <select id="ahvMinThresholdIn">
+                <option value="9" selected data-text="ahvThresh9">9 Monate (Standard)</option>
+                <option value="8" data-text="ahvThresh8">8 Monate (Geburt im 8. Monat)</option>
+                <option value="7" data-text="ahvThresh7">7 Monate (Geburt im 7. Monat)</option>
+                <option value="6" data-text="ahvThresh6">6 Monate (Geburt vor 7. Monat)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="activeAtBirthLabel">Erwerbstätig im Zeitpunkt der Geburt?</span>
+              <select id="activeAtBirthIn">
+                <option value="1" selected data-text="yesOption">Ja</option>
+                <option value="0" data-text="noOption">Nein</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="earlyReturnLabel">Vorzeitige Rückkehr (Art. 16d Abs. 3 EOG)?</span>
+              <select id="earlyReturnEnabledIn">
+                <option value="0" selected data-text="noOption">Nein</option>
+                <option value="1" data-text="yesOption">Ja</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="actualDaysLabel">Bezogene Tage vor Rückkehr (1–154)</span>
+              <input id="actualDaysIn" type="text" inputmode="numeric" autocomplete="off" value="98" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <p class="legal-note" data-text="legalNote">Schätzung gemäss Bundesgesetz EOG (SR 834.1) &amp; EOV (SR 834.11), Stand 2025–2026 (Max. CHF 220/Tag). Ohne Einkommenssteuer, Quellensteuer, BVG-Beiträge und kantonale Zulagen (z. B. GE). Freiwillige Arbeitgeber-Aufstockung und ALV-Pro-Rata sind Schätzannahmen (Merkblatt 2.08).</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="toast-undo" hidden data-text="undoBtn">Rückgängig</button>
+  </div>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <div class="dialog-head">
+      <strong data-text="helpTitle">Hilfe, Quellen &amp; Datenschutz</strong>
+      <button id="closeHelpBtn" type="button" class="icon-btn" aria-label="Close">×</button>
+    </div>
+    <div class="dialog-body">
+      <section>
+        <h3 data-text="sourcesHeading">Offizielle Schweizer Rechtsgrundlagen</h3>
+        <p data-text="sourcesBody">EOG (SR 834.1) Art. 11, 16b–16m, 19a (AS 2022 604: Max. CHF 220/Tag unverändert 2023–2026); EOV (SR 834.11) Art. 5–7, 23–34e; BVG (SR 831.40) Art. 8 Abs. 3; AHV/IV-Merkblätter 6.02 (MSE), 6.04 (EAE), 2.01 &amp; 2.08; BSV EO-Tabellen &amp; Kreisschreiben MSEAE.</p>
+      </section>
+      <section>
+        <h3 data-text="assumptionsHeading">Gesetzliche Regeln vs. Schätzannahmen</h3>
+        <p data-text="assumptionsBody">Das durchschnittliche Tageseinkommen wird gemäss Art. 11 Abs. 1 EOG / BSV-EO-Tabelle auf den nächsten ganzen Franken aufgerundet (80 % = CHF 0.80-Schritte, max. CHF 220.00/Tag). Sozialabzüge werden pro Position auf CHF 0.01 gerundet. Bei Besitzstandsgarantie (IV/UVG/KVG/ALV/MV, Art. 16g/16m EOG) werden Beträge zurückgezogen und an die Ausgleichskasse verwiesen.</p>
+      </section>
+      <section class="pref-row">
+        <span data-text="saveLocalLabel">Eingaben auf diesem Gerät speichern (Standard: Aus)</span>
+        <div class="pref-btns">
+          <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalBtn">Auf Gerät speichern</button>
+          <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Gespeicherte Daten löschen</button>
+        </div>
+      </section>
+      <!-- web:install -->
+      <section class="web-only-box">
+        <h3 data-text="updates">Updates &amp; Offline</h3>
+        <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">App aktualisieren</button>
+        <p data-text="browserUpdates">Die App prüft online auf Updates.</p>
+        <p id="updateStatus" class="muted" role="status"></p>
+        <a id="offline" class="btn-secondary" href="./offline.html" download="ch-mutterschaft-eo-offline.html" data-text="downloadOffline">Offline-HTML herunterladen</a>
+        <p data-text="downloadHelp">Einzelne Offline-HTML-Datei speichern — funktioniert ohne Internet.</p>
+        <div id="versions" hidden>
+          <p id="versionNotice"></p>
+          <p id="activeVersion"></p>
+          <ul id="pastVersions"></ul>
+          <a id="allVersions" href="./history/">All versions</a>
+        </div>
+      </section>
+      <!-- /web:install -->
+      <section class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=ch-mutterschaft-eo" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

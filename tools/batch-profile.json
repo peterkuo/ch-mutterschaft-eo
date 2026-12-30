@@ -1,0 +1,104 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "CH-EO-AMOUNT: Strict CHF Rappen parser (2 decimals, ungrouped, unsigned, 0..500,000.00)",
+      "regional": true
+    },
+    "grossSalaryField": {
+      "kind": "field",
+      "basis": "EOV Art. 5: Gross salary accepts 0.00..500,000.00 CHF",
+      "regional": true
+    },
+    "hospitalDaysField": {
+      "kind": "field",
+      "basis": "EOG Art. 16c Abs. 3: Newborn hospital stay accepts integer 0..180 days",
+      "regional": true
+    },
+    "eaeWorkdaysField": {
+      "kind": "field",
+      "basis": "EOG Art. 16k Abs. 2-4: EAE workdays taken accepts integer 0..10",
+      "regional": true
+    },
+    "ahvMonthsField": {
+      "kind": "field",
+      "basis": "EOG Art. 16b: AHV insurance months before birth accepts integer 0..60",
+      "regional": true
+    },
+    "workMonthsField": {
+      "kind": "field",
+      "basis": "EOG Art. 16b: Employment months before birth accepts integer 0..60",
+      "regional": true
+    },
+    "topUpPctField": {
+      "kind": "field",
+      "basis": "Employer top-up target percentage accepts integer 80..100",
+      "regional": true
+    },
+    "leaveTypeEnumField": {
+      "kind": "field",
+      "basis": "EOG Art. 16b/16i: Leave type enum accepts mse or eae",
+      "regional": true
+    },
+    "employmentTypeEnumField": {
+      "kind": "field",
+      "basis": "EOG Art. 19a: Employment type enum accepts employee or self_employed",
+      "regional": true
+    },
+    "salaryBasisEnumField": {
+      "kind": "field",
+      "basis": "EOV Art. 5: Salary basis enum accepts monthly_12, monthly_13, annual, or daily",
+      "regional": true
+    },
+    "bsvCapCeilBoundary": {
+      "kind": "boundary",
+      "basis": "EOG Art. 11 and Art. 16f: CHF 8,220.00/30 = 274 exact -> CHF 219.20/d; CHF 8,220.01/30 -> ceil 275 -> CHF 220.00/d cap",
+      "regional": true
+    },
+    "hospital14dCliff": {
+      "kind": "boundary",
+      "basis": "EOG Art. 16c Abs. 3: Newborn hospital extension triggers at >= 14 continuous days",
+      "regional": true
+    },
+    "hospital56dCap": {
+      "kind": "boundary",
+      "basis": "EOG Art. 16c Abs. 3: Newborn hospital extension caps at +56 days (154 total)",
+      "regional": true
+    },
+    "ahv9MonthsCliff": {
+      "kind": "boundary",
+      "basis": "EOG Art. 16b Abs. 1: 9-month AHV insurance threshold before birth",
+      "regional": true
+    },
+    "work5MonthsCliff": {
+      "kind": "boundary",
+      "basis": "EOG Art. 16b Abs. 1: 5-month gainful employment threshold during 9-month period",
+      "regional": true
+    },
+    "eae5WorkdaysWeekendBonus": {
+      "kind": "boundary",
+      "basis": "EOG Art. 16k Abs. 4: +2 weekend daily allowances per 5 workdays (4->4, 5->7, 6->8)",
+      "regional": true
+    }
+  }
+}
