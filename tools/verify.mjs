@@ -222,7 +222,7 @@ test('LAW_META & Europe/Zurich reviewDue boundary + directory/preview/offline/sw
 
   const off = read('offline.html');
   assert.equal(off, offlineHTML(), 'Rebuild offline.html with node tools/offline.mjs');
-  assert.ok(fixedHTML(off, 'v001', read('LICENSE')).includes('ch-mutterschaft-eo'));
+  assert.ok(fixedHTML(off, 'v002', read('LICENSE')).includes('ch-mutterschaft-eo'));
 
   const files = new Set();
   const selfObj = { registration: { scope: 'https://example.org/ch-mutterschaft-eo/' }, addEventListener() {} };

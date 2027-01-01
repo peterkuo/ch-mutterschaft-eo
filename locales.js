@@ -120,7 +120,8 @@ const messages = {
     errEarlyReturnExceeds: 'Bezogene Tage vor Rückkehr dürfen die volle gesetzliche Anspruchsdauer (98 + Spitalverlängerung) nicht überschreiten.',
     errTopUpExceedsPaid: 'Aufgestockte Tage durch den Arbeitgeber dürfen die bezahlten EO-Taggelder nicht überschreiten.',
     errSelfEmpTopUp: 'Arbeitgeber-Aufstockung ist für Selbstständigerwerbende nicht anwendbar.',
-    moreAppsAria: 'Alle TaiOne WebApps'
+    moreAppsAria: 'Alle TaiOne WebApps',
+    shareApp: "Diese App teilen"
   },
   en: {
     name: 'English',
@@ -241,7 +242,8 @@ const messages = {
     errEarlyReturnExceeds: 'Days taken before early return cannot exceed full statutory entitlement (98 + hospital extension).',
     errTopUpExceedsPaid: 'Employer top-up days cannot exceed paid EO daily allowances.',
     errSelfEmpTopUp: 'Employer voluntary top-up is not applicable to self-employed workers.',
-    moreAppsAria: 'All TaiOne WebApps'
+    moreAppsAria: 'All TaiOne WebApps',
+    shareApp: "Share this app"
   }
 };
 
